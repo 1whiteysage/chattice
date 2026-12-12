@@ -10,7 +10,7 @@ quickly. Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 | --- | --- | --- | --- |
 | `CI` | every pull request and push to `main` | lint, format, complexity limits, tests on Python 3.11–3.14, types, audit, docs, package build | fix what is red |
 | `Google upstream watch` | daily | one issue labeled `upstream` that names what changed at Google | [triage it](#google-changes) |
-| `Dependency refresh` | Mondays | one pull request with every in-range upgrade; lock, SBOM and notices together | [review and merge](#dependency-updates) |
+| `Dependency refresh` | Mondays | one branch with every in-range upgrade, lock, SBOM and notices together | [review and merge](#dependency-updates) |
 | Dependabot | weekly / monthly | pull requests for upgrades that need a wider version range, GitHub Actions, security fixes | review and merge |
 | `Dependabot fixup` | on Dependabot pull requests that change `uv.lock` | regenerated SBOM and notices on that branch | nothing |
 | `Release` | on a `v*` tag | PyPI release and GitHub Release, after your approval | [approve](#release) |
@@ -139,7 +139,9 @@ When a change trips a limit, split the function along its steps or move a
 These are not stored in the repository; check them once.
 
 - **Actions → General → Allow GitHub Actions to create and approve pull
-  requests**: required by `Dependency refresh`.
+  requests** is optional. With this setting off, `Dependency refresh` runs CI
+  on `deps/weekly-refresh` and provides a link in the workflow summary to
+  open the pull request manually. Existing pull requests receive updates.
 - **Branches → `main`**: require the `quality` and `docs` checks before
   merging.
 - **Code security**: enable secret scanning with push protection and

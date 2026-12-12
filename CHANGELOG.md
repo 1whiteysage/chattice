@@ -4,6 +4,14 @@ All notable changes are documented here. Versions follow Python packaging
 conventions. Before 1.0, incompatible changes may be released in a minor
 version and will include upgrade notes.
 
+## [0.4.2] — Dependency updates and weekly CI
+
+- Refresh locked packages, including google-apps-chat 0.10.11, google-auth
+  2.63.5, google-cloud-pubsub 2.44.1 and filelock 4.5.1.
+- Run CI on weekly dependency branches even when repository settings
+  restrict pull request creation. The workflow summary links to the
+  proposed changes in that case.
+
 ## [0.4.1] — Code health and maintenance tooling
 
 No change to the public API or to runtime behavior.

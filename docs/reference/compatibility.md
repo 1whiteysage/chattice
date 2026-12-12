@@ -4,9 +4,9 @@ Verified at release time.
 
 | Input | Compatible snapshot |
 | --- | --- |
-| Chattice | 0.4.1 |
+| Chattice | 0.4.2 |
 | Python | 3.11, 3.12, 3.13, 3.14 |
-| `google-apps-chat` | `>=0.10.9,<1.0.0` (latest checked: 0.10.9) |
+| `google-apps-chat` | `>=0.10.9,<1.0.0` (latest checked: 0.10.11) |
 | Google Chat REST API | v1 |
 | Google Chat Discovery revision | v1, pinned at release |
 | Google Workspace Events envelopes | CloudEvents 1.0 |
