@@ -4,6 +4,17 @@ All notable changes are documented here. Versions follow Python packaging
 conventions. Before 1.0, incompatible changes may be released in a minor
 version and will include upgrade notes.
 
+## [0.5.0] — Message streaming, conversation sessions and thread read state
+
+- Use `chattice.streaming` and `chattice.sessions` with app credentials.
+  The previous experimental imports remain available.
+- Route stream cancellation to registered system command handlers by default.
+  Applications using a fallback handler for cancellations should register
+  a dedicated handler if they need to intercept the event.
+- Set thread read state with `bot.user.users.thread_read_state.update`.
+  This requires user credentials and the `chat.users.readstate` scope.
+- Require google-apps-chat 0.10.11 or later in the 0.x series.
+
 ## [0.4.2] — Dependency updates and weekly CI
 
 - Refresh locked packages, including google-apps-chat 0.10.11, google-auth

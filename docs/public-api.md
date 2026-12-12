@@ -1,6 +1,6 @@
 # Public API Reference
 
-Public API snapshot for Chattice 0.4.2.
+Public API snapshot for Chattice 0.5.0.
 
 ## Convention
 
@@ -228,10 +228,13 @@ these promises:
 | `bot.user.users.availability` (`chattice.client.resources.Availability`) | Own presence state and custom status (USER-only) | 0.4.0    |
 | `bot.user.users.sections` (`chattice.client.resources.Sections`) | Sidebar sections and their items (USER-only) | 0.4.0    |
 | `bot.user.custom_emojis` (`chattice.client.resources.CustomEmojis`) | Organization custom emojis: create / get / list (Pager) / delete (USER-only) | 0.4.0    |
-| `router.system_command` | Observer for `SystemCommandEvent` (needs `PreviewFeature.MESSAGE_STREAMING`) | 0.4.0    |
+| `router.system_command` | Observer for `SystemCommandEvent` | 0.4.0    |
 | `EventFactory.system_command()` | Test builder for `SystemCommandEvent` | 0.4.0    |
-| `chattice.experimental.streaming` | Stream messages over `spaces.streamMessages` (experimental, Developer Preview) | 0.4.0    |
-| `chattice.experimental.sessions` | Thread sessions in 1:1 app DMs (experimental, Developer Preview) | 0.4.0    |
+| `chattice.streaming` | Incremental message output and cancellation | 0.5.0 |
+| `chattice.sessions` | Read and update 1:1 conversation sessions | 0.5.0 |
+| `bot.user.users.thread_read_state.update` | Set the current user's read timestamp for a thread | 0.5.0 |
+| `chattice.experimental.streaming` | Stream messages over `spaces.streamMessages` (compatibility import) | 0.4.0    |
+| `chattice.experimental.sessions` | Thread sessions in 1:1 app DMs (compatibility import) | 0.4.0    |
 | `chattice.events.WireFormat` / `Event.wire_format` | Payload family an interaction arrived in: `CHAT_API` or `ADDON` | 0.4.0    |
 | `chattice.transports.http.AddOnTokenVerifier` | Request verifier for Chat apps built as Workspace add-ons | 0.4.0    |
 | `chattice.transports.http.serialize_response()` | Handler result to wire JSON in the event's payload family | 0.4.0    |

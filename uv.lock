@@ -355,7 +355,7 @@ wheels = [
 
 [[package]]
 name = "chattice"
-version = "0.4.2"
+version = "0.5.0"
 source = { editable = "." }
 dependencies = [
     { name = "google-apps-chat" },
@@ -412,7 +412,7 @@ docs = [
 requires-dist = [
     { name = "fastapi", marker = "extra == 'fastapi'", specifier = ">=0.115,<1" },
     { name = "google-api-python-client", marker = "extra == 'media'", specifier = ">=2.198,<3" },
-    { name = "google-apps-chat", specifier = ">=0.10.9,<1.0.0" },
+    { name = "google-apps-chat", specifier = ">=0.10.11,<1.0.0" },
     { name = "google-auth", specifier = ">=2.30,<3" },
     { name = "google-cloud-pubsub", marker = "extra == 'pubsub'", specifier = ">=2.21,<3" },
     { name = "google-cloud-storage", marker = "extra == 'gcs'", specifier = ">=3,<4" },

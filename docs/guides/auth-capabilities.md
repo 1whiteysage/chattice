@@ -117,8 +117,7 @@ from chattice.client import Bot
 bot = Bot(
     credentials=credentials,
     preview_features={
-        PreviewFeature.MESSAGE_STREAMING,
-        PreviewFeature.THREAD_SESSIONS,
+        PreviewFeature.RELEVANCE_SEARCH_ORDERING,
     },
 )
 dispatcher = Dispatcher(bot=bot)
@@ -129,7 +128,8 @@ Preview. A Dispatcher without a Bot takes the same set directly:
 `Dispatcher(preview_features={...})`.
 
 `MESSAGE_ACTION`, `REPLACE_CARDS`, `USER_AUTH_CARDS`, `PINNED_MESSAGES`, and
-`CUSTOMER_LEVEL_SUBSCRIPTIONS` are generally available at Google and need no
+`CUSTOMER_LEVEL_SUBSCRIPTIONS` as well as `MESSAGE_STREAMING` and
+`THREAD_SESSIONS` are generally available at Google and need no
 enrollment; the enum values remain accepted for compatibility.
 
 Enrollment in Chattice is only an explicit application decision. The Google

@@ -444,9 +444,6 @@ class Dispatcher(Router):
                 return ()
             return (_COMMAND_OBSERVERS[event.kind], "command")
         if isinstance(event, SystemCommandEvent):
-            # Developer Preview: typed routing only after explicit opt-in.
-            if PreviewFeature.MESSAGE_STREAMING not in self._preview_capabilities:
-                return ()
             return ("system_command",)
         for event_type, observer_name in _EVENT_OBSERVERS:
             if isinstance(event, event_type):

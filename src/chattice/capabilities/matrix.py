@@ -184,6 +184,7 @@ class PreviewFeature(Enum):
     PINNED_MESSAGES = auto()  # spaces.messagePins
     # Developer Preview.
     RELEVANCE_SEARCH_ORDERING = auto()  # messages search ordered by relevance
+    # Retained for callers that opted in before general availability.
     MESSAGE_STREAMING = auto()  # spaces.streamMessages and SYSTEM_COMMAND
     THREAD_SESSIONS = auto()  # 1:1 DM sessions through spaces.threads
 
@@ -193,8 +194,6 @@ class PreviewFeature(Enum):
 DEVELOPER_PREVIEW_FEATURES: frozenset[PreviewFeature] = frozenset(
     {
         PreviewFeature.RELEVANCE_SEARCH_ORDERING,
-        PreviewFeature.MESSAGE_STREAMING,
-        PreviewFeature.THREAD_SESSIONS,
     }
 )
 
