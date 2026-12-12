@@ -172,3 +172,44 @@ async def test_notification_update_does_not_mutate_the_callers_setting(
     )
 
     assert setting.name == ""
+
+
+async def test_thread_update_uses_user_state_and_mask(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    requests: list[dict[str, Any]] = []
+
+    class RecordingClient:
+        def __init__(self, **kwargs: object) -> None:
+            pass
+
+        async def update_thread_read_state(self, **kw: Any) -> Any:
+            requests.append(kw)
+            return kw["thread_read_state"]
+
+    monkeypatch.setattr("chattice.client.bot.ChatServiceAsyncClient", RecordingClient)
+    bot = Bot(
+        app_credentials_provider=lambda: _creds(),
+        user_credentials_provider=lambda: _user_creds(),
+        transport=FakeChatTransport(credentials=_creds()),
+    )
+    moment = datetime(2026, 1, 2, tzinfo=UTC)
+    result = await bot.user.users.thread_read_state.update(
+        "spaces/A/threads/B", last_read_time=moment
+    )
+    assert result.name == "users/me/spaces/A/threads/B/threadReadState"
+    assert result.last_read_time == moment
+    assert list(requests[0]["update_mask"].paths) == ["last_read_time"]
+
+
+async def test_thread_update_rejects_app_and_invalid_times() -> None:
+    bot = _bot()
+    with pytest.raises(CapabilityNotSupported):
+        await bot.app.users.thread_read_state.update(
+            "spaces/A/threads/B", last_read_time=datetime.now(UTC)
+        )
+    for moment in [datetime(2026, 1, 1), datetime(1969, 12, 31, tzinfo=UTC)]:
+        with pytest.raises(ValueError, match="last_read_time"):
+            await bot.user.users.thread_read_state.update(
+                "spaces/A/threads/B", last_read_time=moment
+            )

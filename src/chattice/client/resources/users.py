@@ -11,7 +11,7 @@ custom status) and :class:`Sections` (sidebar sections), which add
 from __future__ import annotations
 
 from collections.abc import Sequence
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from google.apps.chat_v1 import ChatServiceAsyncClient
@@ -108,6 +108,30 @@ class ThreadReadState(ResourceClient):
         return await self._rpc(Operation.THREAD_READ_STATE_GET, effective)(
             ChatServiceAsyncClient.get_thread_read_state,
             name=_user_thread_read_state(name),
+        )
+
+    async def update(
+        self,
+        name: ThreadRef | str,
+        *,
+        last_read_time: datetime,
+        timeout: float | None = None,
+        config: RequestConfig | None = None,
+    ) -> ThreadReadStateProto:
+        """Set the current user's read boundary using a timezone-aware timestamp."""
+        if last_read_time.utcoffset() is None:
+            raise ValueError("last_read_time must include a time zone")
+        if last_read_time < datetime(1970, 1, 1, tzinfo=UTC):
+            raise ValueError("last_read_time must be at or after the Unix epoch")
+        effective = _effective_config(config, timeout)
+        state = ThreadReadStateProto(
+            name=_user_thread_read_state(name),
+            last_read_time=last_read_time,
+        )
+        return await self._rpc(Operation.THREAD_READ_STATE_UPDATE, effective)(
+            ChatServiceAsyncClient.update_thread_read_state,
+            thread_read_state=state,
+            update_mask=field_mask_pb2.FieldMask(paths=["last_read_time"]),
         )
 
 

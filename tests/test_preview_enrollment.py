@@ -57,6 +57,8 @@ def test_enable_preview_enrolls_in_every_preview_feature() -> None:
 
 def test_generally_available_features_are_not_preview() -> None:
     assert PreviewFeature.PINNED_MESSAGES not in DEVELOPER_PREVIEW_FEATURES
+    assert PreviewFeature.MESSAGE_STREAMING not in DEVELOPER_PREVIEW_FEATURES
+    assert PreviewFeature.THREAD_SESSIONS not in DEVELOPER_PREVIEW_FEATURES
     assert PreviewFeature.REPLACE_CARDS not in DEVELOPER_PREVIEW_FEATURES
 
 
@@ -69,9 +71,8 @@ async def test_a_named_feature_enrolls_in_that_feature_only() -> None:
     )
 
     assert stream.name == STREAM
-    with pytest.raises(CapabilityNotSupported, match="THREAD_SESSIONS"):
-        await ThreadSessions(bot, transport=transport).get("spaces/DM/threads/t1")
-    assert transport.paths == ["spaces/AAA/streamMessages"]
+    await ThreadSessions(bot, transport=transport).get("spaces/DM/threads/t1")
+    assert transport.paths == ["spaces/AAA/streamMessages", "spaces/DM/threads/t1"]
 
 
 async def test_relevance_ordering_names_its_feature() -> None:
@@ -123,13 +124,13 @@ async def test_a_bot_passed_per_update_does_not_enroll_the_dispatcher() -> None:
         bot=_bot(enable_preview=True),
     )
 
-    assert calls == []
+    assert calls == ["typed"]
 
 
-async def test_a_bot_without_enrollment_keeps_preview_routing_off() -> None:
+async def test_stream_cancellation_without_preview() -> None:
     calls: list[str] = []
     dispatcher = _dispatcher(calls, bot=_bot())
 
     await dispatcher.feed_update(EventFactory.system_command(cancel_stream=STREAM))
 
-    assert calls == []
+    assert calls == ["typed"]

@@ -135,15 +135,13 @@ supported ones do.
 
 Preview capability enrollment is explicit configuration. Message actions,
 card replacement, user-authenticated cards, message pins, and customer-level
-event subscriptions are generally available and do not require enrollment;
+event subscriptions, message streaming and thread sessions are generally available and do not require enrollment;
 their `PreviewFeature` values remain accepted for compatibility.
 
 Current Developer Preview surfaces:
 
 | `PreviewFeature` | Gates |
 | --- | --- |
-| `MESSAGE_STREAMING` | `chattice.experimental.streaming` and typed routing of `SYSTEM_COMMAND` to `router.system_command` |
-| `THREAD_SESSIONS` | `chattice.experimental.sessions` |
 | `RELEVANCE_SEARCH_ORDERING` | `messages.search(order_by="relevance desc")` |
 
 There is one enrollment, `PreviewCapabilities`, configured on the Bot:

@@ -104,7 +104,7 @@ await dispatcher.run_pubsub(
 | Spaces | Get/list, USER search and group-chat lookup, create/update/delete with an explicit identity |
 | Memberships | APP-auth add/get/list/remove for human users; role updates; caller-member Space listing; Workspace administrator access (`admin_access=True`) |
 | Per-user state | USER read state, notification settings, availability, sidebar sections, custom emoji |
-| AI agents | Experimental: message streaming and 1:1 thread sessions (Google Developer Preview) |
+| Conversations | Message streaming, cancellation, 1:1 thread sessions and per-user thread read state |
 | Dialogs | OPEN_DIALOG, submit/cancel observers, action status; capability-gated per transport |
 | FSM | State/StatesGroup, Memory + Redis record storage (compare-and-set) |
 | Ingress | HTTP (verified) for both Chat API interaction events and Google Workspace add-on event objects, Pub/Sub push (verified), Pub/Sub streaming pull, Workspace Events CloudEvents |
@@ -188,7 +188,7 @@ Runnable examples live in [`examples/`](https://github.com/1whiteysage/chattice/
 
 ## Status
 
-Pre-1.0 **public release** (current version 0.4.2) — see
+Pre-1.0 **public release** (current version 0.5.0) — see
 [CHANGELOG](CHANGELOG.md). The documented public
 surface is the compatibility baseline: patch releases preserve it; pre-1.0
 incompatible changes require a minor-version bump and upgrade notes. `chattice.experimental`

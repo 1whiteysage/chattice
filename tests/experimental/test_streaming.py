@@ -1,5 +1,5 @@
 # ruff: noqa: ASYNC109 — timeout kwarg mirrors the StreamTransport protocol
-"""Message streaming (Developer Preview): request shapes and local guards."""
+"""Message streaming: request shapes and local guards."""
 
 from __future__ import annotations
 
@@ -103,12 +103,16 @@ async def test_start_posts_stream_message_in_the_message_space() -> None:
     ]
 
 
-async def test_start_requires_preview_opt_in() -> None:
+async def test_start_without_preview() -> None:
     transport = FakeStreamTransport()
     streams = MessageStreams(_bot(enable_preview=False), transport=transport)
-    with pytest.raises(CapabilityNotSupported, match="enable_preview"):
-        await streams.start(MESSAGE, progress_text="Thinking...")
-    assert transport.requests == []
+    from chattice.streaming import MessageStreams as StableStreams
+
+    assert StableStreams is MessageStreams
+    stream = await streams.start(MESSAGE, progress_text="Thinking...")
+    assert stream.name == STREAM
+    await stream.discard()
+    assert not stream.active
 
 
 async def test_start_rejects_user_authentication() -> None:

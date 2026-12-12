@@ -546,6 +546,72 @@ SPECS: tuple[OperationSpec, ...] = (
         ),
     ),
     OperationSpec(
+        operation=Operation.THREAD_READ_STATE_UPDATE,
+        google_method="users.spaces.threads.updateThreadReadState",
+        auth_paths=(AuthPath(AuthMode.USER, scopes("chat.users.readstate")),),
+        description=_describe(
+            "users.spaces.threads.updateThreadReadState requires user authentication."
+        ),
+    ),
+    OperationSpec(
+        operation=Operation.THREADS_GET,
+        google_method="spaces.threads.get",
+        auth_paths=(AuthPath(AuthMode.APP, scopes("chat.bot")),),
+        description=_describe("spaces.threads.get requires app authentication."),
+    ),
+    OperationSpec(
+        operation=Operation.THREADS_LIST,
+        google_method="spaces.threads.list",
+        auth_paths=(AuthPath(AuthMode.APP, scopes("chat.bot")),),
+        description=_describe("spaces.threads.list requires app authentication."),
+    ),
+    OperationSpec(
+        operation=Operation.THREADS_PATCH,
+        google_method="spaces.threads.patch",
+        auth_paths=(AuthPath(AuthMode.APP, scopes("chat.bot")),),
+        description=_describe("spaces.threads.patch requires app authentication."),
+    ),
+    OperationSpec(
+        operation=Operation.STREAM_MESSAGES_CREATE,
+        google_method="spaces.streamMessages.create",
+        auth_paths=(AuthPath(AuthMode.APP, scopes("chat.bot")),),
+        description=_describe(
+            "spaces.streamMessages.create requires app authentication."
+        ),
+    ),
+    OperationSpec(
+        operation=Operation.STREAM_MESSAGES_APPEND,
+        google_method="spaces.streamMessages.appendStreamMessageContent",
+        auth_paths=(AuthPath(AuthMode.APP, scopes("chat.bot")),),
+        description=_describe(
+            "Appending to a message stream requires app authentication."
+        ),
+    ),
+    OperationSpec(
+        operation=Operation.STREAM_MESSAGES_PATCH,
+        google_method="spaces.streamMessages.patch",
+        auth_paths=(AuthPath(AuthMode.APP, scopes("chat.bot")),),
+        description=_describe(
+            "spaces.streamMessages.patch requires app authentication."
+        ),
+    ),
+    OperationSpec(
+        operation=Operation.STREAM_MESSAGES_COMMIT,
+        google_method="spaces.streamMessages.commit",
+        auth_paths=(AuthPath(AuthMode.APP, scopes("chat.bot")),),
+        description=_describe(
+            "spaces.streamMessages.commit requires app authentication."
+        ),
+    ),
+    OperationSpec(
+        operation=Operation.STREAM_MESSAGES_DELETE,
+        google_method="spaces.streamMessages.delete",
+        auth_paths=(AuthPath(AuthMode.APP, scopes("chat.bot")),),
+        description=_describe(
+            "spaces.streamMessages.delete requires app authentication."
+        ),
+    ),
+    OperationSpec(
         operation=Operation.NOTIFICATION_SETTING_GET,
         google_method="users.spaces.spaceNotificationSetting.get",
         auth_paths=(AuthPath(AuthMode.USER, scopes("chat.users.spacesettings")),),

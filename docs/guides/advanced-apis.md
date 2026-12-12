@@ -43,7 +43,7 @@ stable facade.
 | Reactions | curated `bot.user.reactions` (create/list/delete) | USER only; reaction-specific scopes |
 | Attachments | curated `bot.app.attachments` / `bot.user.attachments` + lossless `MessageEvent.attachments` | upload is USER-only; metadata get is APP-only; download accepts either |
 | Pins | stable `bot.user.message_pins` (create/list/delete) | USER only; `chat.spaces.pins*` or `chat.spaces*` |
-| Stream messages, thread sessions | `chattice.experimental` | Developer Preview; APP only; see below |
+| Stream messages, thread sessions | `chattice.streaming`, `chattice.sessions` | APP only |
 | Read state / thread read state / notification settings | curated `bot.user.users.*` | USER only; `chat.users.readstate*` / `chat.users.spacesettings` |
 | Availability | curated `bot.user.users.availability` | USER only; the caller's own presence and custom status |
 | Sidebar sections | curated `bot.user.users.sections` | USER only; custom sections and their space items |
@@ -186,11 +186,11 @@ widgets or synchronous interaction responses. `messages.update` accepts it
 too. Citations and footer sources are covered in
 [Messages](messages.md#markdown-citations-and-sources).
 
-## Message streaming (Developer Preview)
+## Message streaming
 
 A stream shows a progress indicator, incremental text, and intermediate steps
 in a thread, then becomes a regular message. The official Python client has no
-streaming methods yet, so `chattice.experimental.streaming` calls the REST
+streaming methods yet, so `chattice.streaming` calls the REST
 endpoints with the Bot's app credentials.
 
 ```python
@@ -199,10 +199,10 @@ from google.apps.chat_v1.types.markup_syntax import MarkupSyntax
 from chattice import Dispatcher, Router
 from chattice.client import Bot
 from chattice.events import MessageEvent, SystemCommandEvent
-from chattice.experimental.streaming import MessageStreams, step, text
+from chattice.streaming import MessageStreams, step, text
 
 router = Router()
-bot = Bot(credentials=credentials, enable_preview=True)
+bot = Bot(credentials=credentials)
 streams = MessageStreams(bot)
 
 
@@ -225,7 +225,6 @@ async def stopped(event: SystemCommandEvent) -> None:
         await stop_generation(event.cancel_stream)
 
 
-# The Dispatcher routes preview events by the enrollment of its Bot.
 dispatcher = Dispatcher(bot=bot)
 dispatcher.include_router(router)
 ```
@@ -240,24 +239,23 @@ dispatcher.include_router(router)
 - Requests on one stream must be sequential: every response carries the token
   for the next request.
 - When the person presses Stop, Google sends `SYSTEM_COMMAND`. It reaches
-  `router.system_command` only after the `MESSAGE_STREAMING` opt-in;
+  `router.system_command` by default.
   `event.cancel_stream` is the stream's resource name. Commit the partial
   output or discard the stream, then return nothing.
 
 Google's limits: app authentication only; the referenced message must be in a
 threaded space or a 1:1 direct message that already contains a message; an
-active stream times out 5 minutes after creation; streaming is visible only in
-Chat on the web for now.
+active stream times out 5 minutes after creation; streaming is available on the web, Android and iOS.
 
-## Thread sessions (Developer Preview)
+## Thread sessions
 
 With "Enable Agentic features" turned on in the Chat API configuration,
 Google organizes a 1:1 direct message with the app into separate thread-based
-sessions. `chattice.experimental.sessions` reads them and sets their title and
+sessions. `chattice.sessions` reads them and sets their title and
 icon:
 
 ```python
-from chattice.experimental.sessions import ThreadSessions
+from chattice.sessions import ThreadSessions
 
 sessions = ThreadSessions(bot)
 await sessions.update(message.thread, title="Quarterly report", icon="bar_chart")
@@ -265,9 +263,19 @@ async for session in await sessions.list(message.space):
     print(session.name, session.title)
 ```
 
-App authentication only, 1:1 app direct messages only. Both experimental
-modules require preview enrollment on the Bot (`enable_preview=True`, or
-`preview_features={PreviewFeature.MESSAGE_STREAMING, PreviewFeature.THREAD_SESSIONS}`)
-and a Google Cloud project enrolled in the Developer Preview Program, and can
-change before 1.0. They are checked against Google only by the live tests in
-`tests/integration/live`.
+App authentication only, 1:1 app direct messages only.
+
+## Thread read state
+
+Use user credentials with the `chat.users.readstate` scope. A timestamp
+at or after the latest message marks the thread read. An earlier boundary
+leaves later messages unread. Supply a timezone-aware timestamp at or after
+the Unix epoch.
+
+```python
+from datetime import UTC, datetime
+
+state = await bot.user.users.thread_read_state.update(
+    message.thread, last_read_time=datetime.now(UTC)
+)
+```

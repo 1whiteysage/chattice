@@ -1,4 +1,4 @@
-"""SYSTEM_COMMAND (stream cancellation): parsing and preview-gated routing."""
+"""SYSTEM_COMMAND (stream cancellation): parsing and routing."""
 
 from __future__ import annotations
 
@@ -54,12 +54,12 @@ def _router(calls: list[str]) -> Router:
     return router
 
 
-async def test_typed_routing_requires_preview_enrollment() -> None:
+async def test_typed_routing_without_preview_enrollment() -> None:
     calls: list[str] = []
     dispatcher = Dispatcher()
     dispatcher.include_router(_router(calls))
     await dispatcher.feed_update(parse_interaction(_payload()))
-    assert calls == ["fallback"]
+    assert calls == [f"typed:{STREAM}"]
 
 
 async def test_typed_routing_with_message_streaming_preview() -> None:

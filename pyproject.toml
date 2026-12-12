@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "chattice"
-version = "0.4.2"
+version = "0.5.0"
 description = "Async typed event framework for Google Chat apps"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -32,7 +32,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 dependencies = [
-  "google-apps-chat>=0.10.9,<1.0.0",
+  "google-apps-chat>=0.10.11,<1.0.0",
   "google-auth>=2.30,<3",
   "pydantic>=2.10,<3.0",
 ]
@@ -115,6 +115,7 @@ exclude = [
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers -ra"
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 pythonpath = ["src", "."]
 markers = [

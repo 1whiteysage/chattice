@@ -1,5 +1,5 @@
 # ruff: noqa: ASYNC109 — timeout kwarg mirrors the PreviewTransport protocol
-"""Thread sessions (Developer Preview): request shapes and local guards."""
+"""Thread sessions: request shapes and local guards."""
 
 from __future__ import annotations
 
@@ -135,12 +135,17 @@ async def test_list_validates_space_and_page_size_locally() -> None:
         await sessions.list("spaces/DM", page_size=0)
 
 
-async def test_requires_preview_opt_in_and_app_identity() -> None:
+async def test_sessions_use_app_identity_without_preview() -> None:
     transport = FakeTransport()
-    with pytest.raises(CapabilityNotSupported, match="enable_preview"):
-        await ThreadSessions(_bot(enable_preview=False), transport=transport).get(
-            THREAD
-        )
+    from chattice.sessions import ThreadSessions as StableSessions
+
+    assert StableSessions is ThreadSessions
+    result = await StableSessions(_bot(enable_preview=False), transport=transport).get(
+        THREAD
+    )
+    assert result.title == "Report"
+    assert len(transport.requests) == 1
+    transport.requests.clear()
     with pytest.raises(CapabilityNotSupported, match="app authentication"):
         await ThreadSessions(_bot(auth_mode=AuthMode.USER), transport=transport).update(
             THREAD, title="T"

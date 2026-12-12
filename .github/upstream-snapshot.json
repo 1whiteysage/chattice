@@ -240,6 +240,36 @@
         "https://www.googleapis.com/auth/chat.spaces",
         "https://www.googleapis.com/auth/chat.spaces.readonly"
       ],
+      "spaces.streamMessages.appendStreamMessageContent": [
+        "https://www.googleapis.com/auth/chat.bot",
+        "https://www.googleapis.com/auth/chat.messages"
+      ],
+      "spaces.streamMessages.commit": [
+        "https://www.googleapis.com/auth/chat.bot",
+        "https://www.googleapis.com/auth/chat.messages"
+      ],
+      "spaces.streamMessages.create": [
+        "https://www.googleapis.com/auth/chat.bot",
+        "https://www.googleapis.com/auth/chat.messages",
+        "https://www.googleapis.com/auth/chat.messages.create"
+      ],
+      "spaces.streamMessages.delete": [
+        "https://www.googleapis.com/auth/chat.bot",
+        "https://www.googleapis.com/auth/chat.messages"
+      ],
+      "spaces.streamMessages.patch": [
+        "https://www.googleapis.com/auth/chat.bot",
+        "https://www.googleapis.com/auth/chat.messages"
+      ],
+      "spaces.threads.get": [
+        "https://www.googleapis.com/auth/chat.bot"
+      ],
+      "spaces.threads.list": [
+        "https://www.googleapis.com/auth/chat.bot"
+      ],
+      "spaces.threads.patch": [
+        "https://www.googleapis.com/auth/chat.bot"
+      ],
       "users.availability.get": [
         "https://www.googleapis.com/auth/chat.users.availability",
         "https://www.googleapis.com/auth/chat.users.availability.readonly"
@@ -293,11 +323,14 @@
         "https://www.googleapis.com/auth/chat.users.readstate",
         "https://www.googleapis.com/auth/chat.users.readstate.readonly"
       ],
+      "users.spaces.threads.updateThreadReadState": [
+        "https://www.googleapis.com/auth/chat.users.readstate"
+      ],
       "users.spaces.updateSpaceReadState": [
         "https://www.googleapis.com/auth/chat.users.readstate"
       ]
     },
-    "revision": "20261107",
+    "revision": "20261208",
     "schemas": {
       "AccessPermissionSetting": {
         "principals": []
@@ -383,6 +416,11 @@
           "SLASH_COMMAND"
         ]
       },
+      "AppendStreamMessageContentRequest": {
+        "chunkToken": [],
+        "progressText": [],
+        "streamContentChunks": []
+      },
       "AttachedGif": {
         "uri": []
       },
@@ -426,6 +464,9 @@
       "CalendarEventLinkData": {
         "calendarId": [],
         "eventId": []
+      },
+      "CancelStream": {
+        "streamMessage": []
       },
       "Card": {
         "cardActions": [],
@@ -480,6 +521,13 @@
         "blue": [],
         "green": [],
         "red": []
+      },
+      "CommitStreamMessageRequest": {
+        "chunkToken": [],
+        "streamContentChunks": []
+      },
+      "CommitStreamMessageResponse": {
+        "message": []
       },
       "CommonEventObject": {
         "formInputs": [],
@@ -566,6 +614,7 @@
         "isDialogEvent": [],
         "message": [],
         "space": [],
+        "systemCommandMetadata": [],
         "thread": [],
         "threadKey": [],
         "token": [],
@@ -575,6 +624,7 @@
           "CARD_CLICKED",
           "MESSAGE",
           "REMOVED_FROM_SPACE",
+          "SYSTEM_COMMAND",
           "UNSPECIFIED",
           "WIDGET_UPDATED"
         ],
@@ -599,7 +649,8 @@
       },
       "Elements": {
         "citations": [],
-        "citedSources": []
+        "citedSources": [],
+        "steps": []
       },
       "ElementsImage": {
         "imageUri": []
@@ -1060,6 +1111,10 @@
         "textInput": [],
         "textParagraph": []
       },
+      "GoogleChatV1Icon": {
+        "altText": [],
+        "materialIcon": []
+      },
       "GoogleChatV1Section": {
         "displayName": [],
         "name": [],
@@ -1205,6 +1260,10 @@
       "ListSpacesResponse": {
         "nextPageToken": [],
         "spaces": []
+      },
+      "ListThreadsResponse": {
+        "nextPageToken": [],
+        "threads": []
       },
       "MarkAsActiveRequest": {
         "expireTime": [],
@@ -1526,6 +1585,12 @@
           "COLLABORATION_SPACE",
           "PREDEFINED_PERMISSION_SETTINGS_UNSPECIFIED"
         ],
+        "sessionEnableTime": [],
+        "sessionState": [
+          "NOT_SUPPORTED",
+          "SPACE_SESSION_STATE_UNSPECIFIED",
+          "THREAD"
+        ],
         "singleUserBotDm": [],
         "spaceDetails": [],
         "spaceHistoryState": [
@@ -1613,8 +1678,38 @@
         "details": [],
         "message": []
       },
+      "Step": {
+        "description": [],
+        "title": []
+      },
+      "Steps": {
+        "steps": []
+      },
+      "StreamContentChunk": {
+        "accessoryWidget": [],
+        "card": [],
+        "citation": [],
+        "citedSource": [],
+        "step": [],
+        "text": []
+      },
+      "StreamMessage": {
+        "markupSyntax": [
+          "MARKUP_SYNTAX_CHAT",
+          "MARKUP_SYNTAX_MARKDOWN",
+          "MARKUP_SYNTAX_UNSPECIFIED"
+        ],
+        "name": [],
+        "nextChunkToken": [],
+        "progressText": [],
+        "referencedMessage": [],
+        "streamContentChunks": []
+      },
       "StringInputs": {
         "value": []
+      },
+      "SystemCommandMetadata": {
+        "cancelStream": []
       },
       "TextButton": {
         "onClick": [],
@@ -1625,7 +1720,12 @@
       },
       "Thread": {
         "name": [],
-        "threadKey": []
+        "threadKey": [],
+        "threadMetadata": []
+      },
+      "ThreadMetadata": {
+        "icon": [],
+        "title": []
       },
       "ThreadReadState": {
         "lastReadTime": [],
@@ -1729,19 +1829,17 @@
       "https://www.googleapis.com/auth/chat.users.sections.readonly",
       "https://www.googleapis.com/auth/chat.users.spacesettings"
     ],
-    "structure_sha256": "5cad6a9da305b623852c530b5043e3283595e864c347fce2b588c76071d44b63"
+    "structure_sha256": "28723378600cbd7507e8d79742a6ce3a0fddb6887484c601d1e11ae19b662861"
   },
   "release_feed": {
     "entries": {
-      "tag:google.com,2016:chat-release-notes#April_01_2026": "b291e97e965b8e3014f8565018d76afdd96a97a2cf8ed861343082d23ba92540",
-      "tag:google.com,2016:chat-release-notes#April_10_2026": "acfdd18b84fdcddb68f98e4da35d9ca65acb87ef75fa3482743b0ef4e5722885",
-      "tag:google.com,2016:chat-release-notes#April_15_2026": "9ca52e01630ad3e499af6e6bad440e875282159a2afcd1c4a22b531dafbb9caa",
-      "tag:google.com,2016:chat-release-notes#April_22_2026": "04f8278ec9b8fe01bef3c3009844ef9bd0974486c638599a907bcb479b753c58",
       "tag:google.com,2016:chat-release-notes#August_04_2026": "80a948e34a371a35acd11af71c47a442b80ceb954eb498876ea3a1a674b7800e",
       "tag:google.com,2016:chat-release-notes#August_07_2026": "3dcb62d250efb30e3fbbf95351932a8ef04ec3467c9e07391faef7dd38473ab4",
       "tag:google.com,2016:chat-release-notes#August_19_2026": "c03951698354e1bb8a956e5d3d8a706729a49ec772305e7c6053e2d77cb48b6a",
       "tag:google.com,2016:chat-release-notes#August_26_2026": "2c7758059035d4606e806d1c10cc02008def01f62dabb499a4bbaaeef9ec8d65",
       "tag:google.com,2016:chat-release-notes#August_28_2026": "2c5e50aecac5347a93b233fa6e7893225e10cc3258a25de018af967af57f0c05",
+      "tag:google.com,2016:chat-release-notes#December_07_2026": "9c8b754cf67639ba1554485a86cda48a51a3bc1615fa7c4d6528e56af2aaab20",
+      "tag:google.com,2016:chat-release-notes#December_11_2026": "6d67d726d715992554280fc956664afd493763bd78f514543fe2cc7b5652b547",
       "tag:google.com,2016:chat-release-notes#July_07_2026": "c551291edb373c8e182c63532067f4e1dad8048d8b5d5a76d101fec5810941d5",
       "tag:google.com,2016:chat-release-notes#July_09_2026": "1bccba2520dd271b68aea666cab9c74268c8a4783abd5129e768bf89f78f6e24",
       "tag:google.com,2016:chat-release-notes#July_13_2026": "3dd0401bc75fceced99891184811bda2172cace84d8b5e2bd2f1d44f8040505b",
@@ -1749,12 +1847,14 @@
       "tag:google.com,2016:chat-release-notes#July_30_2026": "8555ead07751e087bab962a19f6e0cfbaef57968e6f15f190053ffb47f496374",
       "tag:google.com,2016:chat-release-notes#June_12_2026": "2628f543f8e97a09c5e35c69171f948423615298de8dd195fe15854a0b4ff125",
       "tag:google.com,2016:chat-release-notes#June_15_2026": "0c0d1d54da6e3781dced6e0db8cb0b0971ba0b02f5a54239a578e0be0245ba08",
-      "tag:google.com,2016:chat-release-notes#May_07_2026": "f1034999100f49b2f13125910f91b2ce90ef73979fd7e651b2704c4a5d9e5adc",
-      "tag:google.com,2016:chat-release-notes#May_08_2026": "2328e1cacc43b6537d3624d47f3e3b7a3e90ff24a7490647a36eca1012ba318a",
-      "tag:google.com,2016:chat-release-notes#May_12_2026": "0a7d4f9755cd7f67f29eab9e06a267c163cab0a6013391f76e5e94239b5acae5",
-      "tag:google.com,2016:chat-release-notes#May_28_2026": "345a4dff584b92c6fd6205c64a3b11aab4c2ab5759d601101a9ce4c95ed6a282",
       "tag:google.com,2016:chat-release-notes#November_03_2026": "48b67a6a6730d8d07ddc553de45033b5d264b7ed648048e82aa94915b1d43eac",
       "tag:google.com,2016:chat-release-notes#November_04_2026": "e1d38917ca420df07a7e2bfcb21eb1572b34c8431cc9a4d480f2b635cba80514",
+      "tag:google.com,2016:chat-release-notes#November_16_2026": "60bbe30d36dbc83e6a18a6e0404e04dd4c1a0ab45d26ba19d5ef9386970f2680",
+      "tag:google.com,2016:chat-release-notes#November_17_2026": "f46a58be401bdc3b2c6e4bce277ab6c7e11fa6ca41418a7e68df8018662affcc",
+      "tag:google.com,2016:chat-release-notes#November_18_2026": "644dd766ac3865c82255387be5275c04a7a3e6a978a6b552b21fcc5e6f8c39af",
+      "tag:google.com,2016:chat-release-notes#November_20_2026": "bfb10d07fae76bafbeefbd0b9f449f72a9cfb5f1bd3181e310f8d01d5fa2ae10",
+      "tag:google.com,2016:chat-release-notes#November_24_2026": "7280744cdaa3e701ac79bf70f54b8fe43cd22926a7b7fced89cedb1f95478258",
+      "tag:google.com,2016:chat-release-notes#November_26_2026": "d290484b49df66d14add69b8ba5ebe704be9d2bc816654edf64d1ede0f416fa9",
       "tag:google.com,2016:chat-release-notes#October_12_2026": "d2a97a2efd28c33d05ce9915be5af263badda429a26a1d62005d0a2e74efdf3e",
       "tag:google.com,2016:chat-release-notes#October_16_2026": "445ecda2f3dee68766a77eb3f81e7bc9f4ad0a5fca9c3deae5b1b29c458c60fa",
       "tag:google.com,2016:chat-release-notes#October_23_2026": "ec7b78da9529d3d1280f737d79454b05d6c56d19efa6a2c072efc467630c4163",
@@ -1764,6 +1864,6 @@
       "tag:google.com,2016:chat-release-notes#September_23_2026": "fee93d93a39545e051eed5ba0eb10ff7531b41b1f8724d1bd472d090d7b4e0c1",
       "tag:google.com,2016:chat-release-notes#September_30_2026": "83ea9ab1f57eb498e1912de1e6def629ca733aad91e068d502fc9d242949a64d"
     },
-    "latest_updated": "2026-11-04T00:00:00-08:00"
+    "latest_updated": "2026-12-11T00:00:00-08:00"
   }
 }
