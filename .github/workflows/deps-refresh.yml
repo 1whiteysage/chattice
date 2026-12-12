@@ -1,12 +1,6 @@
 name: Dependency refresh
 
-# One pull request a week with every in-range dependency upgrade:
-# uv.lock, the SBOM and THIRD_PARTY_NOTICES.md move together, so the
-# pull request passes the lock, SBOM and notices checks without manual
-# work. Nothing is merged automatically.
-#
-# Requires the repository setting "Allow GitHub Actions to create and
-# approve pull requests" (Settings > Actions > General).
+# Weekly lock, SBOM and notice updates with CI on the refresh branch.
 
 on:
   schedule:
@@ -66,14 +60,20 @@ jobs:
           git checkout -B "${BRANCH}"
           git commit -am "Refresh locked dependencies"
           git push --force origin "${BRANCH}"
+          gh workflow run ci.yml --ref "${BRANCH}"
           number="$(gh pr list --head "${BRANCH}" --state open --json number --jq '.[0].number // empty')"
           if [ -n "${number}" ]; then
             gh pr edit "${number}" --body-file "${RUNNER_TEMP}/body.md"
-          else
-            gh pr create --base main --head "${BRANCH}" \
+          elif result="$(gh pr create --base main --head "${BRANCH}" \
               --title "Refresh locked dependencies" \
-              --body-file "${RUNNER_TEMP}/body.md"
+              --body-file "${RUNNER_TEMP}/body.md" 2>&1)"; then
+            echo "$result"
+          elif [[ "$result" == *"not permitted to create or approve pull requests"* ]]; then
+            url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
+            echo "::warning::Branch ready for review. Open the pull request at $url"
+            echo "[Open dependency pull request]($url)" >> "$GITHUB_STEP_SUMMARY"
+            cat "${RUNNER_TEMP}/body.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$result" >&2
+            exit 1
           fi
-          # A push made with GITHUB_TOKEN does not start `pull_request`
-          # workflows; request the checks for the branch explicitly.
-          gh workflow run ci.yml --ref "${BRANCH}"
