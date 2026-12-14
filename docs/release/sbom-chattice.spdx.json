@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "chattice-0.5.0-sbom",
-  "documentNamespace": "https://spdx.org/spdxdocs/chattice-0.5.0-68de6553-b658-5ec6-b5a1-429794cc79e4",
+  "documentNamespace": "https://spdx.org/spdxdocs/chattice-0.5.0-d1f6b35a-785e-5316-95e8-4b305b6b94e9",
   "creationInfo": {
     "created": "1970-01-01T00:00:00Z",
     "creators": [
@@ -64,7 +64,7 @@
     {
       "SPDXID": "SPDXRef-Package-backrefs",
       "name": "backrefs",
-      "versionInfo": "8.3.1",
+      "versionInfo": "8.3.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -214,7 +214,7 @@
     {
       "SPDXID": "SPDXRef-Package-fastapi",
       "name": "fastapi",
-      "versionInfo": "0.168.0",
+      "versionInfo": "0.168.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -224,7 +224,7 @@
     {
       "SPDXID": "SPDXRef-Package-filelock",
       "name": "filelock",
-      "versionInfo": "4.5.1",
+      "versionInfo": "4.6.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -284,7 +284,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-auth",
       "name": "google-auth",
-      "versionInfo": "2.63.5",
+      "versionInfo": "2.63.6",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -394,7 +394,7 @@
     {
       "SPDXID": "SPDXRef-Package-grpcio",
       "name": "grpcio",
-      "versionInfo": "1.86.0",
+      "versionInfo": "1.86.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -404,7 +404,7 @@
     {
       "SPDXID": "SPDXRef-Package-grpcio-status",
       "name": "grpcio-status",
-      "versionInfo": "1.86.0",
+      "versionInfo": "1.86.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -794,7 +794,7 @@
     {
       "SPDXID": "SPDXRef-Package-platformdirs",
       "name": "platformdirs",
-      "versionInfo": "4.14.10",
+      "versionInfo": "4.15.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -924,7 +924,7 @@
     {
       "SPDXID": "SPDXRef-Package-pymdown-extensions",
       "name": "pymdown-extensions",
-      "versionInfo": "13.1.2",
+      "versionInfo": "14.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -1164,7 +1164,7 @@
     {
       "SPDXID": "SPDXRef-Package-uvicorn",
       "name": "uvicorn",
-      "versionInfo": "0.56.0",
+      "versionInfo": "0.57.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
