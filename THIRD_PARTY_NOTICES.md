@@ -13,7 +13,7 @@ GPL/AGPL/SSPL dependency is declared.
 
 | Package | Version | License |
 | --- | --- | --- |
-| [google-apps-chat](https://github.com/googleapis/google-cloud-python/tree/main/packages/google-apps-chat) | 0.10.11 | Apache-2.0 |
+| [google-apps-chat](https://github.com/googleapis/google-cloud-python/tree/main/packages/google-apps-chat) | 0.10.12 | Apache-2.0 |
 | [google-auth](https://github.com/googleapis/google-auth-library-python) | 2.63.5 | Apache-2.0 |
 | [pydantic](https://github.com/pydantic/pydantic) | 2.14.4 | MIT |
 
@@ -23,7 +23,7 @@ GPL/AGPL/SSPL dependency is declared.
 | --- | --- | --- | --- |
 | [fastapi](https://github.com/fastapi/fastapi) | 0.168.0 | MIT | `fastapi` |
 | [redis](https://github.com/redis/redis-py) | 6.4.0 | MIT | `redis` |
-| [google-genai](https://github.com/googleapis/python-genai) | 3.9.0 | Apache-2.0 | `gemini` |
+| [google-genai](https://github.com/googleapis/python-genai) | 3.10.0 | Apache-2.0 | `gemini` |
 | [google-cloud-pubsub](https://github.com/googleapis/python-pubsub) | 2.44.1 | Apache-2.0 | `pubsub` |
 | [google-api-python-client](https://github.com/googleapis/google-api-python-client) | 2.204.1 | Apache-2.0 | `media` |
 | [google-cloud-storage](https://github.com/googleapis/python-storage) | 3.18.1 | Apache-2.0 | `gcs` |
