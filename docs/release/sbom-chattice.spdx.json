@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "chattice-0.5.0-sbom",
-  "documentNamespace": "https://spdx.org/spdxdocs/chattice-0.5.0-68de6553-b658-5ec6-b5a1-429794cc79e4",
+  "documentNamespace": "https://spdx.org/spdxdocs/chattice-0.5.0-3d52acb8-7054-5397-abdc-a5388516f48d",
   "creationInfo": {
     "created": "1970-01-01T00:00:00Z",
     "creators": [
@@ -35,6 +35,16 @@
       "SPDXID": "SPDXRef-Package-anyio",
       "name": "anyio",
       "versionInfo": "4.16.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-ast-serialize",
+      "name": "ast-serialize",
+      "versionInfo": "0.13.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -164,7 +174,7 @@
     {
       "SPDXID": "SPDXRef-Package-cryptography",
       "name": "cryptography",
-      "versionInfo": "50.0.2",
+      "versionInfo": "51.0.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -214,7 +224,7 @@
     {
       "SPDXID": "SPDXRef-Package-fastapi",
       "name": "fastapi",
-      "versionInfo": "0.168.0",
+      "versionInfo": "0.168.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -664,7 +674,7 @@
     {
       "SPDXID": "SPDXRef-Package-mypy",
       "name": "mypy",
-      "versionInfo": "1.20.2",
+      "versionInfo": "2.4.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -1004,7 +1014,7 @@
     {
       "SPDXID": "SPDXRef-Package-redis",
       "name": "redis",
-      "versionInfo": "6.4.0",
+      "versionInfo": "8.2.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -1164,7 +1174,7 @@
     {
       "SPDXID": "SPDXRef-Package-uvicorn",
       "name": "uvicorn",
-      "versionInfo": "0.56.0",
+      "versionInfo": "0.57.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -1206,6 +1216,11 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relatedSpdxElement": "SPDXRef-Package-anyio",
+      "relationshipType": "DESCRIBES"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relatedSpdxElement": "SPDXRef-Package-ast-serialize",
       "relationshipType": "DESCRIBES"
     },
     {
