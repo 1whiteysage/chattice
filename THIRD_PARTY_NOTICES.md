@@ -21,8 +21,8 @@ GPL/AGPL/SSPL dependency is declared.
 
 | Package | Version | License | Extra |
 | --- | --- | --- | --- |
-| [fastapi](https://github.com/fastapi/fastapi) | 0.168.0 | MIT | `fastapi` |
-| [redis](https://github.com/redis/redis-py) | 6.4.0 | MIT | `redis` |
+| [fastapi](https://github.com/fastapi/fastapi) | 0.168.1 | MIT | `fastapi` |
+| [redis](https://github.com/redis/redis-py) | 8.2.1 | MIT | `redis` |
 | [google-genai](https://github.com/googleapis/python-genai) | 3.9.0 | Apache-2.0 | `gemini` |
 | [google-cloud-pubsub](https://github.com/googleapis/python-pubsub) | 2.44.1 | Apache-2.0 | `pubsub` |
 | [google-api-python-client](https://github.com/googleapis/google-api-python-client) | 2.204.1 | Apache-2.0 | `media` |
@@ -32,19 +32,19 @@ GPL/AGPL/SSPL dependency is declared.
 
 | Package | Version | License |
 | --- | --- | --- |
-| [cryptography](https://github.com/pyca/cryptography) | 50.0.2 | Apache-2.0 OR BSD-3-Clause |
+| [cryptography](https://github.com/pyca/cryptography) | 51.0.1 | Apache-2.0 OR BSD-3-Clause |
 | [fakeredis](https://github.com/cunla/fakeredis-py) | 2.41.0 | BSD-3-Clause |
 | [httpx](https://github.com/encode/httpx) | 0.29.0 | BSD-3-Clause |
 | [mkdocs](https://github.com/mkdocs/mkdocs) | 1.6.1 | BSD-2-Clause |
 | [mkdocs-material](https://github.com/squidfunk/mkdocs-material) | 9.8.2 | MIT |
 | [mkdocstrings[python]](https://github.com/mkdocstrings/mkdocstrings) | 1.0.8 | ISC |
-| [mypy](https://github.com/python/mypy) | 1.20.2 | MIT (with identified PSF-licensed portions) |
+| [mypy](https://github.com/python/mypy) | 2.4.1 | MIT (with identified PSF-licensed portions) |
 | [pyjwt](https://github.com/jpadilla/pyjwt) | 2.15.1 | MIT |
 | [pytest](https://github.com/pytest-dev/pytest) | 9.2.0 | MIT |
 | [pytest-asyncio](https://github.com/pytest-dev/pytest-asyncio) | 1.5.0 | Apache-2.0 |
 | [pytest-cov](https://github.com/pytest-dev/pytest-cov) | 7.1.0 | MIT |
 | [ruff](https://github.com/astral-sh/ruff) | 0.17.7 | MIT |
-| [uvicorn](https://github.com/encode/uvicorn) | 0.56.0 | BSD-3-Clause |
+| [uvicorn](https://github.com/encode/uvicorn) | 0.57.0 | BSD-3-Clause |
 | [hatchling](https://github.com/pypa/hatch) | >=1.27 (build backend) | MIT |
 
 ## What is and is not distributed
