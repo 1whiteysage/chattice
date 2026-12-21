@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "chattice-0.5.0-sbom",
-  "documentNamespace": "https://spdx.org/spdxdocs/chattice-0.5.0-68de6553-b658-5ec6-b5a1-429794cc79e4",
+  "documentNamespace": "https://spdx.org/spdxdocs/chattice-0.5.0-bb018a13-5814-5831-8a02-06cd9e0a77d5",
   "creationInfo": {
     "created": "1970-01-01T00:00:00Z",
     "creators": [
@@ -64,7 +64,7 @@
     {
       "SPDXID": "SPDXRef-Package-backrefs",
       "name": "backrefs",
-      "versionInfo": "8.3.1",
+      "versionInfo": "8.3.3",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -214,7 +214,7 @@
     {
       "SPDXID": "SPDXRef-Package-fastapi",
       "name": "fastapi",
-      "versionInfo": "0.168.0",
+      "versionInfo": "0.168.3",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -224,7 +224,7 @@
     {
       "SPDXID": "SPDXRef-Package-filelock",
       "name": "filelock",
-      "versionInfo": "4.5.1",
+      "versionInfo": "4.7.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -244,7 +244,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-api-core",
       "name": "google-api-core",
-      "versionInfo": "2.46.1",
+      "versionInfo": "2.46.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -274,7 +274,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-apps-chat",
       "name": "google-apps-chat",
-      "versionInfo": "0.10.11",
+      "versionInfo": "0.10.12",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -284,7 +284,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-auth",
       "name": "google-auth",
-      "versionInfo": "2.63.5",
+      "versionInfo": "2.63.7",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -304,7 +304,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-cloud-core",
       "name": "google-cloud-core",
-      "versionInfo": "2.9.1",
+      "versionInfo": "2.9.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -324,7 +324,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-cloud-storage",
       "name": "google-cloud-storage",
-      "versionInfo": "3.18.1",
+      "versionInfo": "3.18.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -344,7 +344,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-genai",
       "name": "google-genai",
-      "versionInfo": "3.9.0",
+      "versionInfo": "3.12.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -354,7 +354,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-resumable-media",
       "name": "google-resumable-media",
-      "versionInfo": "2.11.0",
+      "versionInfo": "2.11.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -394,7 +394,7 @@
     {
       "SPDXID": "SPDXRef-Package-grpcio",
       "name": "grpcio",
-      "versionInfo": "1.86.0",
+      "versionInfo": "1.86.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -404,7 +404,7 @@
     {
       "SPDXID": "SPDXRef-Package-grpcio-status",
       "name": "grpcio-status",
-      "versionInfo": "1.86.0",
+      "versionInfo": "1.86.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -544,7 +544,7 @@
     {
       "SPDXID": "SPDXRef-Package-markdown-it-py",
       "name": "markdown-it-py",
-      "versionInfo": "4.3.0",
+      "versionInfo": "4.4.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -614,7 +614,7 @@
     {
       "SPDXID": "SPDXRef-Package-mkdocs-material",
       "name": "mkdocs-material",
-      "versionInfo": "9.8.2",
+      "versionInfo": "9.8.3",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -684,7 +684,7 @@
     {
       "SPDXID": "SPDXRef-Package-opentelemetry-api",
       "name": "opentelemetry-api",
-      "versionInfo": "1.46.1",
+      "versionInfo": "1.46.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -694,7 +694,7 @@
     {
       "SPDXID": "SPDXRef-Package-opentelemetry-sdk",
       "name": "opentelemetry-sdk",
-      "versionInfo": "1.46.1",
+      "versionInfo": "1.46.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -704,7 +704,7 @@
     {
       "SPDXID": "SPDXRef-Package-opentelemetry-semantic-conventions",
       "name": "opentelemetry-semantic-conventions",
-      "versionInfo": "0.67b1",
+      "versionInfo": "0.67b2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -794,7 +794,7 @@
     {
       "SPDXID": "SPDXRef-Package-platformdirs",
       "name": "platformdirs",
-      "versionInfo": "4.14.10",
+      "versionInfo": "4.16.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -824,7 +824,7 @@
     {
       "SPDXID": "SPDXRef-Package-protobuf",
       "name": "protobuf",
-      "versionInfo": "7.37.0",
+      "versionInfo": "7.37.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -924,7 +924,7 @@
     {
       "SPDXID": "SPDXRef-Package-pymdown-extensions",
       "name": "pymdown-extensions",
-      "versionInfo": "13.1.2",
+      "versionInfo": "14.0.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -934,7 +934,7 @@
     {
       "SPDXID": "SPDXRef-Package-pyparsing",
       "name": "pyparsing",
-      "versionInfo": "3.3.3",
+      "versionInfo": "3.3.4",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -984,7 +984,7 @@
     {
       "SPDXID": "SPDXRef-Package-pyyaml",
       "name": "pyyaml",
-      "versionInfo": "6.0.4",
+      "versionInfo": "6.0.5",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -1034,7 +1034,7 @@
     {
       "SPDXID": "SPDXRef-Package-ruff",
       "name": "ruff",
-      "versionInfo": "0.17.7",
+      "versionInfo": "0.17.8",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -1064,7 +1064,7 @@
     {
       "SPDXID": "SPDXRef-Package-starlette",
       "name": "starlette",
-      "versionInfo": "1.10.0",
+      "versionInfo": "1.11.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -1154,7 +1154,7 @@
     {
       "SPDXID": "SPDXRef-Package-urllib3",
       "name": "urllib3",
-      "versionInfo": "2.8.0",
+      "versionInfo": "2.8.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -1164,7 +1164,7 @@
     {
       "SPDXID": "SPDXRef-Package-uvicorn",
       "name": "uvicorn",
-      "versionInfo": "0.56.0",
+      "versionInfo": "0.58.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
