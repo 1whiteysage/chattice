@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "chattice-0.5.0-sbom",
-  "documentNamespace": "https://spdx.org/spdxdocs/chattice-0.5.0-68de6553-b658-5ec6-b5a1-429794cc79e4",
+  "documentNamespace": "https://spdx.org/spdxdocs/chattice-0.5.0-b39daa3a-b4cb-5a65-b748-62631e2ded24",
   "creationInfo": {
     "created": "1970-01-01T00:00:00Z",
     "creators": [
@@ -274,7 +274,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-apps-chat",
       "name": "google-apps-chat",
-      "versionInfo": "0.10.11",
+      "versionInfo": "0.10.12",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -324,7 +324,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-cloud-storage",
       "name": "google-cloud-storage",
-      "versionInfo": "3.18.1",
+      "versionInfo": "3.18.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
@@ -344,7 +344,7 @@
     {
       "SPDXID": "SPDXRef-Package-google-genai",
       "name": "google-genai",
-      "versionInfo": "3.9.0",
+      "versionInfo": "3.12.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
